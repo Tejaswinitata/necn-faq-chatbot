@@ -1,0 +1,204 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good afternoon", "is anyone there", "hey there", "hi there", "greetings", "yo", "hiya", "namaste", "hello bot", "hi bot"],
+      "responses": ["Hello! Welcome to the NECN FAQ's Chatbot. How can I help you today?", "Hi there! Ask me anything about admissions, courses, fees, or campus life."]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you later", "talk to you later", "exit", "quit", "close chat", "ok bye", "thanks bye", "catch you later"],
+      "responses": ["Goodbye! Feel free to come back if you have more questions.", "See you later! Best of luck with your college journey."]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "that helped", "thanks a lot", "appreciate it", "thank you so much", "thanks buddy", "great help thanks", "ok thank you"],
+      "responses": ["You're welcome! Let me know if you need anything else.", "Happy to help!"]
+    },
+    {
+      "tag": "admissions",
+      "patterns": [
+        "how can i apply for admission", "what is the admission process", "how do i get admitted",
+        "tell me about admissions", "admission procedure", "how to apply to this college",
+        "what documents are needed for admission", "when does admission start",
+        "is there an entrance exam for admission", "admission eligibility criteria",
+        "how can i apply for admissions", "how do i apply", "apply for admission",
+        "admission requirements", "how to get admission", "how to take admissions",
+        "steps to join this college", "what is needed to enroll", "last date for admission",
+        "admission form details", "can i get direct admission"
+      ],
+      "responses": ["Admissions are based on entrance exam scores and academic merit. You can apply online through the college website admissions portal, and you'll need your marksheets, ID proof, and passport photos."]
+    },
+    {
+      "tag": "courses_offered",
+      "patterns": [
+        "what courses do you offer", "list of courses available", "which programs are offered",
+        "what degrees can i study here", "do you offer mca", "what branches are available",
+        "tell me the courses in this college", "which departments do you have",
+        "is btech available", "what specializations are offered", "what subjects are taught here",
+        "which streams are available", "do you have mba", "is data science offered as a course",
+        "what programs can i choose", "undergraduate courses list", "postgraduate courses list"
+      ],
+      "responses": ["We offer undergraduate and postgraduate programs including B.Tech (CSE, ECE, EEE, Mech, Civil), MCA, MBA, and various specializations in Data Science and AI."]
+    },
+    {
+      "tag": "fees",
+      "patterns": [
+        "what is the fee structure", "how much is the tuition fee", "college fees details",
+        "what is the semester fee", "is there a hostel fee separately", "fee payment process",
+        "how much does mca cost", "annual fee for btech", "are there any scholarships to reduce fees",
+        "fee due date", "how much do i need to pay", "total course fee", "installment fee payment option",
+        "late fee penalty details", "fee refund policy"
+      ],
+      "responses": ["Fee structure varies by course. Please check the official fee circular on the college website, or contact the accounts office for the latest fee details and payment deadlines."]
+    },
+    {
+      "tag": "scholarships",
+      "patterns": [
+        "are scholarships available", "how to apply for scholarship", "merit scholarship details",
+        "is there financial aid", "scholarship eligibility", "government scholarship for students",
+        "do you offer fee waivers", "how can i get a scholarship", "sc st scholarship details",
+        "minority scholarship available", "scholarship application deadline"
+      ],
+      "responses": ["Yes, merit-based and government scholarships are available. Eligible students can apply through the state scholarship portal or the college scholarship cell."]
+    },
+    {
+      "tag": "hostel",
+      "patterns": [
+        "is hostel facility available", "tell me about hostel", "hostel fees",
+        "how do i apply for hostel", "hostel rules", "is there separate hostel for girls",
+        "what facilities are in the hostel", "hostel room sharing details", "hostel food quality",
+        "is ac available in hostel", "hostel curfew timing", "hostel warden contact",
+        "how many students per hostel room"
+      ],
+      "responses": ["Yes, separate hostels are available for boys and girls with mess facilities, Wi-Fi, and 24/7 security. You can apply for hostel accommodation through the admissions office."]
+    },
+    {
+      "tag": "library",
+      "patterns": [
+        "what are library timings", "tell me about the library", "how many books does the library have",
+        "can i borrow books from library", "is there a digital library", "library rules",
+        "does the library have journals", "how many books can i issue", "library fine for late return",
+        "does library have research papers", "reading room availability"
+      ],
+      "responses": ["The library is open from 9 AM to 6 PM on weekdays and has a large collection of books, journals, and access to a digital library with e-books and research papers."]
+    },
+    {
+      "tag": "exam_schedule",
+      "patterns": [
+        "when are the exams", "exam schedule details", "when is the semester exam",
+        "tell me the exam timetable", "when do internal exams start",
+        "how many internal exams are there", "exam pattern details", "when will results be declared",
+        "exam hall ticket download", "minimum attendance to write exam", "revaluation process"
+      ],
+      "responses": ["Exam schedules are published on the college website and notice board before each semester. Please check with your department for the exact internal and semester exam dates."]
+    },
+    {
+      "tag": "exam_backlog",
+      "patterns": [
+        "what if i fail a subject", "backlog exam details", "how to clear backlog",
+        "supplementary exam schedule", "re exam process", "what happens if i fail semester exam",
+        "how many attempts for backlog", "revaluation for failed subject", "arrear exam fee"
+      ],
+      "responses": ["If you fail a subject, you can appear for the supplementary/backlog exam conducted after the regular semester exams. Check the exam cell notice board for the schedule and re-exam fee details."]
+    },
+    {
+      "tag": "placements",
+      "patterns": [
+        "tell me about placements", "which companies visit for placements", "placement statistics",
+        "what is the placement percentage", "average package offered", "highest package in college",
+        "is there a placement cell", "how to prepare for placements", "campus recruitment details",
+        "which companies come for hiring", "mock interview training available",
+        "internship opportunities through college", "placement eligibility criteria"
+      ],
+      "responses": ["The college has an active placement cell with companies like TCS, Infosys, Wipro, and others visiting for campus recruitment. Placement training and mock interviews are conducted regularly."]
+    },
+    {
+      "tag": "faculty",
+      "patterns": [
+        "who are the faculty members", "tell me about the teaching staff", "how experienced are the professors",
+        "faculty qualifications", "who teaches data science", "contact details of faculty",
+        "hod contact information", "faculty student ratio"
+      ],
+      "responses": ["Our faculty members are highly qualified with experience in academia and industry. You can find department-wise faculty details on the college website."]
+    },
+    {
+      "tag": "timings",
+      "patterns": [
+        "what are college timings", "what time does college start", "college working hours",
+        "when do classes begin", "what time does college close", "college schedule",
+        "is saturday a working day", "college holiday list"
+      ],
+      "responses": ["College hours are generally from 9:30 AM to 4:30 PM, Monday to Saturday. Timings may vary slightly by department."]
+    },
+    {
+      "tag": "transport",
+      "patterns": [
+        "is bus facility available", "college transport details", "does the college provide transport",
+        "bus routes available", "how much is the bus fee", "bus pass application process",
+        "which areas does the college bus cover"
+      ],
+      "responses": ["Yes, the college provides bus transport covering multiple routes across the city. Contact the transport office for route details and fees."]
+    },
+    {
+      "tag": "wifi_labs",
+      "patterns": [
+        "is wifi available in college", "tell me about computer labs", "does the college have wifi",
+        "lab facilities available", "internet facility in campus", "wifi password for students",
+        "lab timings for students"
+      ],
+      "responses": ["Yes, the campus has Wi-Fi connectivity along with well-equipped computer labs with the latest software and hardware for practical learning."]
+    },
+    {
+      "tag": "canteen",
+      "patterns": [
+        "is there a canteen in college", "canteen food details", "canteen timings",
+        "what food is available in canteen", "canteen menu", "is canteen food affordable",
+        "where can i eat on campus"
+      ],
+      "responses": ["Yes, the college canteen serves breakfast, lunch, and snacks at affordable prices, and is open throughout college working hours."]
+    },
+    {
+      "tag": "sports_ncc",
+      "patterns": [
+        "does college have sports facilities", "is ncc available", "nss activities in college",
+        "sports ground details", "indoor games available", "cricket ground in college",
+        "how to join ncc", "extracurricular activities available", "annual sports day details"
+      ],
+      "responses": ["Yes, the college has sports grounds, indoor games facilities, and offers NCC and NSS programs for students interested in extracurricular and community activities."]
+    },
+    {
+      "tag": "anti_ragging",
+      "patterns": [
+        "is ragging allowed in college", "anti ragging policy", "who to contact for ragging complaint",
+        "ragging complaint process", "is there an anti ragging cell", "what to do if i face ragging"
+      ],
+      "responses": ["The college has a zero-tolerance anti-ragging policy with a dedicated anti-ragging cell. Any incident can be reported directly to the cell or the college administration for immediate action."]
+    },
+    {
+      "tag": "transfer_certificate",
+      "patterns": [
+        "how to get transfer certificate", "tc application process", "bonafide certificate request",
+        "how to apply for tc", "documents needed for transfer certificate", "migration certificate process"
+      ],
+      "responses": ["Transfer Certificates and Bonafide Certificates can be requested through the college administrative office by submitting a written application along with your ID proof."]
+    },
+    {
+      "tag": "contact",
+      "patterns": [
+        "how can i contact the college", "what is the college phone number", "college address",
+        "how to reach the college office", "college email id", "where is the college located",
+        "college official website"
+      ],
+      "responses": ["You can contact the college office through the phone number and email listed on the official website, or visit the campus during working hours."]
+    },
+    {
+      "tag": "bot_identity",
+      "patterns": [
+        "who are you", "what can you do", "are you a bot", "what is your name",
+        "how do you work", "what is this chatbot", "who made you", "what is necn"
+      ],
+      "responses": ["I'm the NECN FAQ's Chatbot, built using Python and Machine Learning to answer common questions about admissions, courses, fees, hostel, and campus facilities at Narayana Engineering College, Nellore."]
+    }
+  ]
+}
