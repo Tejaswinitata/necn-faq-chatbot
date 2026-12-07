@@ -5,3 +5,5 @@ venv/
 .DS_Store
 feedback_log.csv
 analytics_log.csv
+
+.streamlit/secrets.toml

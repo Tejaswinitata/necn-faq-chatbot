@@ -42,7 +42,8 @@ try:
 except Exception:
     TTS_OK = False
 
-st.set_page_config(page_title="NECN FAQ Assistant", page_icon="🎓", layout="centered")
+st.set_page_config(page_title="NECN FAQ Assistant", page_icon="🎓", layout="centered",
+                   initial_sidebar_state="collapsed")
 
 FEEDBACK_LOG = "feedback_log.csv"
 ANALYTICS_LOG = "analytics_log.csv"
@@ -245,6 +246,9 @@ div[data-testid="stButton"] button:hover { border-color: var(--navy) !important;
     background: var(--navy) !important; color: #fff !important; border-radius: 50% !important;
 }
 [data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] { background: var(--page) !important; }
+
+/* the admin page exists at /Admin (password protected); hide the page navigation from students */
+[data-testid="stSidebar"], [data-testid="stSidebarNav"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] { display: none !important; }
 
 @media (max-width: 600px) {
     .necn-title { font-size: 1.15rem; }
