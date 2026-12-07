@@ -3,19 +3,20 @@
 An intent-classification chatbot built with **Python, scikit-learn, and Streamlit**.
 It uses **TF-IDF vectorization** and a **Linear SVM classifier** to understand student
 questions about admissions, courses, fees, hostel, library, exams, placements, and more —
-then responds with the right answer, in a custom purple/blue/pink styled chat UI with
-a typing animation.
+then responds with the right answer, in a clean navy-and-mint chat UI with
+a typing animation and a **voice assistant** (speak your question, hear the answer).
 
 ## ✨ Features
 
-- Purple/blue/pink themed chat interface with custom fonts (Fredoka + Manrope)
+- Clean light theme (navy + mint) with rounded chat bubbles, Plus Jakarta Sans font
+- 🎤 Voice assistant: ask by speaking (speech-to-text) and hear replies read aloud (text-to-speech)
 - Bot messages on the left, your messages on the right, each with distinct avatars
 - Animated "typing..." indicator before each reply (delay scales with answer length)
-- Quick-question chips for one-click common queries
-- Confidence score shown under each bot reply (how sure the model is about its answer)
-- 👍 / 👎 feedback buttons on every bot response, logged to `feedback_log.csv`
+- Quick-question pills for one-click common queries
+- Confidence score on each bot reply, and an "Out of scope" tag for unrelated questions
+- 👍 / 👎 feedback icons on every bot response, logged to `feedback_log.csv`
 - Message timestamps
-- "🔄 New Chat" button to reset the conversation
+- "↻" New Chat button to reset the conversation
 - Basic usage analytics logged to `analytics_log.csv` (question, predicted intent, confidence)
 - Mobile-responsive styling
 - 22 intents covering admissions, courses, fees, scholarships, hostel, library, exams,
@@ -112,6 +113,8 @@ git push -u origin main
 - **scikit-learn** — TF-IDF vectorizer + Linear SVM classifier
 - **Streamlit** — web-based chat UI
 - **joblib** — saving/loading the trained model
+- **SpeechRecognition** — speech-to-text for voice questions
+- **gTTS** — text-to-speech for spoken answers
 
 ## 📌 Notes for your submission/demo
 

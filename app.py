@@ -1,35 +1,52 @@
 """
 app.py
-Streamlit chat interface for the NECN FAQ's Chatbot.
-Loads the trained TF-IDF + Linear SVM model and predicts the best-matching
-intent for each user message, then returns a relevant response.
+Streamlit chat interface for the NECN FAQ Assistant.
+Loads the trained TF-IDF + Linear SVM model, predicts the best-matching intent
+for each message, and returns a relevant response.
 
 Features:
-- Purple/blue/pink themed UI with custom fonts
-- Left/right aligned chat bubbles with avatars
-- Animated typing indicator (delay scales with response length)
-- Quick-question suggestion chips
-- Confidence score shown under each bot reply
+- Clean light theme (navy + mint) with rounded chat bubbles and avatars
+- Voice assistant: speak your question (mic -> speech-to-text) and hear the
+  answer read aloud (text-to-speech)
+- Animated typing indicator
+- Quick-question pills
+- Confidence score on each reply, "Out of scope" tag for unknown questions
 - Thumbs up/down feedback logging (feedback_log.csv)
-- Message timestamps
-- New Chat reset button
-- Basic usage analytics logging (analytics_log.csv)
-- Mobile-responsive styling
+- Message timestamps, New Chat button
+- Usage analytics logging (analytics_log.csv)
+- Mobile-friendly layout
 """
 
 import csv
-import os
-import time
-import random
 import datetime
-import numpy as np
+import hashlib
+import html
+import io
+import os
+import random
+import time
+
 import joblib
+import numpy as np
 import streamlit as st
 
-st.set_page_config(page_title="NECN FAQ's Chatbot", page_icon="🎓", layout="centered")
+try:
+    import speech_recognition as sr
+    STT_OK = True
+except Exception:  # library missing -> voice input simply hidden
+    STT_OK = False
+
+try:
+    from gtts import gTTS
+    TTS_OK = True
+except Exception:
+    TTS_OK = False
+
+st.set_page_config(page_title="NECN FAQ Assistant", page_icon="🎓", layout="centered")
 
 FEEDBACK_LOG = "feedback_log.csv"
 ANALYTICS_LOG = "analytics_log.csv"
+CONFIDENCE_THRESHOLD = -0.3
 
 QUICK_QUESTIONS = [
     "Admissions process",
@@ -38,6 +55,10 @@ QUICK_QUESTIONS = [
     "Placement details",
     "Library timings",
 ]
+
+GREETING = "Hi! I'm the NECN FAQ Assistant. How can I help you today?"
+FALLBACK = ("I'm focused on NECN admissions, fees, hostel, exams and campus FAQs. "
+            "Try asking about fee deadlines, hostel rules, or placements.")
 
 
 @st.cache_resource
@@ -50,8 +71,6 @@ def load_artifacts():
 
 model, vectorizer, responses = load_artifacts()
 
-CONFIDENCE_THRESHOLD = -0.3
-
 
 def log_row(path, row, header):
     file_exists = os.path.isfile(path)
@@ -63,7 +82,7 @@ def log_row(path, row, header):
 
 
 def get_response(user_message: str):
-    """Returns (reply_text, confidence_percent)."""
+    """Returns (reply_text, confidence_percent, out_of_scope)."""
     cleaned = user_message.lower().strip()
     X = vectorizer.transform([cleaned])
     scores = model.decision_function(X)[0]
@@ -74,317 +93,327 @@ def get_response(user_message: str):
     # softmax across many classes (which dilutes as intents grow).
     confidence_pct = round(100 / (1 + np.exp(-3 * top_score)), 1)
 
-    if top_score < CONFIDENCE_THRESHOLD:
-        reply = ("I'm not sure I understood that. Could you rephrase, or ask about "
-                 "admissions, courses, fees, hostel, library, exams, or placements?")
+    out_of_scope = top_score < CONFIDENCE_THRESHOLD
+    if out_of_scope:
+        reply = FALLBACK
         predicted_tag = "unrecognized"
     else:
         reply = random.choice(responses[predicted_tag])
 
-    log_row(ANALYTICS_LOG, [datetime.datetime.now().isoformat(), user_message, predicted_tag, confidence_pct],
+    log_row(ANALYTICS_LOG,
+            [datetime.datetime.now().isoformat(), user_message, predicted_tag, confidence_pct],
             ["timestamp", "question", "predicted_intent", "confidence_pct"])
+    return reply, confidence_pct, out_of_scope
 
-    return reply, confidence_pct
+
+# ---------------- VOICE ----------------
+
+def transcribe(audio_file):
+    """Speech -> text using Google's free web speech API. Returns (text, error)."""
+    if not STT_OK:
+        return None, "Voice input isn't available right now. Please type your question."
+    recognizer = sr.Recognizer()
+    try:
+        with sr.AudioFile(io.BytesIO(audio_file.getvalue())) as source:
+            data = recognizer.record(source)
+        return recognizer.recognize_google(data, language="en-IN"), None
+    except sr.UnknownValueError:
+        return None, "I couldn't catch that. Please try again, a little closer to the mic."
+    except sr.RequestError:
+        return None, "The speech service can't be reached right now. You can type your question instead."
+    except Exception:
+        return None, "Something went wrong while reading the audio. Please try again."
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def speak(text: str):
+    """Text -> spoken mp3 bytes (Indian-English voice). Returns None on failure."""
+    if not TTS_OK:
+        return None
+    try:
+        buf = io.BytesIO()
+        gTTS(text=text[:500], lang="en", tld="co.in").write_to_fp(buf)
+        return buf.getvalue()
+    except Exception:
+        return None
 
 
 # ---------------- STYLING ----------------
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-html, body, [class*="css"]  {
-    font-family: 'Manrope', sans-serif;
+:root {
+    --navy: #002a92;
+    --mint: #56f8e0;
+    --teal: #00756b;
+    --page: #fbf8ff;
+    --bot: #efedf8;
+    --pill: #e9e7f2;
+    --ink: #1b1b24;
+    --muted: #55566a;
 }
 
-.stApp {
-    background: linear-gradient(160deg, #1a1330 0%, #2b1a4e 35%, #24215c 65%, #3b1a45 100%);
+html, body, [class*="css"], .stApp, button, input, textarea {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
+.stApp { background: var(--page); color: var(--ink); }
+#MainMenu, footer, header { visibility: hidden; }
+.block-container { max-width: 760px; padding-top: 1rem; padding-bottom: 6rem; }
 
-#MainMenu, footer, header {visibility: hidden;}
-
-.necn-header {
-    text-align: center;
-    padding: 1.2rem 0 0.4rem 0;
+/* header */
+.necn-header { display: flex; align-items: center; gap: 14px; padding: 0.3rem 0 0.6rem 0; }
+.logo {
+    width: 46px; height: 46px; border-radius: 50%; background: var(--navy);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
+.necn-title { font-weight: 800; font-size: 1.35rem; color: var(--ink); line-height: 1.2; }
+.necn-subtitle { color: var(--teal); font-size: 0.92rem; font-weight: 500; }
+[data-testid="stHorizontalBlock"]:has(.necn-header) { flex-wrap: nowrap !important; align-items: center; }
+[data-testid="stHorizontalBlock"]:has(.necn-header) > div:first-child { min-width: 0 !important; flex: 1 1 auto !important; }
+[data-testid="stHorizontalBlock"]:has(.necn-header) > div:last-child { min-width: 46px !important; width: 46px !important; flex: 0 0 46px !important; }
 
-.necn-title {
-    font-family: 'Fredoka', sans-serif;
-    font-weight: 700;
-    font-size: 2.6rem;
-    margin: 0;
-    background: linear-gradient(90deg, #7f5af0, #4f6ef7, #f368e0);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: 0.5px;
-}
-
-.necn-subtitle {
-    font-family: 'Manrope', sans-serif;
-    color: #cbb8f0;
-    font-size: 0.95rem;
-    margin-top: 0.3rem;
-}
-
-.chat-row {
-    display: flex;
-    margin: 0.5rem 0 0.1rem 0;
-    align-items: flex-end;
-}
+/* chat rows */
+.chat-row { display: flex; margin: 0.9rem 0 0.1rem 0; align-items: flex-end; }
 .chat-row.bot { justify-content: flex-start; }
 .chat-row.user { justify-content: flex-end; }
 
 .avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.05rem;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.05rem; flex-shrink: 0;
 }
-.avatar.bot {
-    background: linear-gradient(135deg, #4f6ef7, #7f5af0);
-    margin-right: 8px;
-}
-.avatar.user {
-    background: linear-gradient(135deg, #f368e0, #7f5af0);
-    margin-left: 8px;
-}
+.avatar.bot { background: #e9e7f4; margin-right: 10px; }
+.avatar.user { background: var(--mint); margin-left: 10px; }
 
 .bubble {
-    padding: 0.65rem 1rem;
-    border-radius: 18px;
-    max-width: 72%;
-    font-size: 0.96rem;
-    line-height: 1.45;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    padding: 0.8rem 1.1rem; border-radius: 22px; max-width: 76%;
+    font-size: 1rem; line-height: 1.55; word-wrap: break-word;
 }
-.bubble.bot {
-    background: linear-gradient(135deg, #342866, #3a3b8f);
-    color: #f1ecff;
-    border-bottom-left-radius: 4px;
-}
-.bubble.user {
-    background: linear-gradient(135deg, #b93b8f, #7f3ec9);
-    color: #ffffff;
-    border-bottom-right-radius: 4px;
-}
+.bubble.bot { background: var(--bot); color: var(--ink); border-bottom-left-radius: 8px; }
+.bubble.user { background: var(--navy); color: #fff; border-bottom-right-radius: 8px; }
 
 .meta-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.72rem;
-    color: #9a8cc9;
-    margin: 0.15rem 0 0.4rem 44px;
+    display: flex; align-items: center; gap: 10px; font-size: 0.82rem;
+    color: var(--muted); margin: 0.35rem 0 0.1rem 46px; flex-wrap: wrap;
 }
-.meta-row.user {
-    justify-content: flex-end;
-    margin: 0.15rem 44px 0.4rem 0;
-    color: #d9a8d0;
-}
+.meta-row.user { justify-content: flex-end; margin: 0.35rem 46px 0.1rem 0; }
 .confidence-tag {
-    background: rgba(127, 90, 240, 0.25);
-    padding: 1px 8px;
-    border-radius: 10px;
-    font-weight: 600;
+    background: var(--mint); color: var(--teal); padding: 3px 12px;
+    border-radius: 999px; font-weight: 700;
 }
+.oos-tag {
+    background: var(--pill); color: var(--muted); padding: 3px 12px;
+    border-radius: 999px; font-weight: 700;
+}
+.voice-tag { font-size: 0.9rem; }
 
-.typing-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-}
+/* typing dots */
+.typing-dots { display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; }
 .typing-dots span {
-    width: 7px;
-    height: 7px;
-    background: #f1ecff;
-    border-radius: 50%;
-    display: inline-block;
-    animation: bounce 1.2s infinite ease-in-out;
+    width: 7px; height: 7px; background: var(--muted); border-radius: 50%;
+    display: inline-block; animation: bounce 1.2s infinite ease-in-out;
 }
 .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
 .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes bounce {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
-    30% { transform: translateY(-6px); opacity: 1; }
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-5px); opacity: 1; }
 }
 
+/* buttons / pills / controls */
 div[data-testid="stButton"] button {
-    background: linear-gradient(135deg, #4f6ef7, #7f5af0) !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 14px !important;
-    font-family: 'Manrope', sans-serif !important;
-    font-size: 0.82rem !important;
-    padding: 0.35rem 0.9rem !important;
-    min-width: 3rem;
-    white-space: nowrap;
-    transition: transform 0.15s ease;
+    background: #fff !important; color: var(--navy) !important;
+    border: 1px solid #d9d6ea !important; border-radius: 999px !important;
+    font-weight: 600 !important; min-width: 2.6rem; white-space: nowrap;
 }
-div[data-testid="stButton"] button:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, #7f5af0, #f368e0) !important;
+div[data-testid="stButton"] button:hover { border-color: var(--navy) !important; }
+[data-testid="stPills"] button {
+    border-radius: 999px !important; border: 1px solid #d9d6ea !important;
+    background: #fff !important; color: var(--navy) !important; font-weight: 600 !important;
 }
+[data-testid="stPills"] button[aria-checked="true"], [data-testid="stPills"] button[kind="pillsActive"] {
+    background: var(--navy) !important; color: #fff !important;
+}
+[data-testid="stExpander"] { background: #fff; border: 1px solid #e3e0f1; border-radius: 16px; }
 
-.reset-btn button {
-    background: linear-gradient(135deg, #b93b8f, #7f3ec9) !important;
+/* chat input */
+[data-testid="stChatInput"] { border-radius: 999px !important; border: 1px solid #d9d6ea; background: #fff; }
+[data-testid="stChatInput"] textarea { color: var(--ink) !important; }
+[data-testid="stChatInputSubmitButton"], [data-testid="stChatInput"] button {
+    background: var(--navy) !important; color: #fff !important; border-radius: 50% !important;
 }
+[data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] { background: var(--page) !important; }
 
 @media (max-width: 600px) {
-    .necn-title { font-size: 1.9rem; }
+    .necn-title { font-size: 1.15rem; }
     .necn-subtitle { font-size: 0.82rem; }
-    .bubble { max-width: 85%; font-size: 0.88rem; }
-    .avatar { width: 28px; height: 28px; font-size: 0.9rem; }
+    .bubble { max-width: 82%; font-size: 0.95rem; }
 }
 </style>
 """, unsafe_allow_html=True)
 
 
-def render_bubble(role: str, text: str, timestamp: str = "", confidence=None):
-    if role == "assistant":
-        st.markdown(f"""
-        <div class="chat-row bot">
-            <div class="avatar bot">🤖</div>
-            <div class="bubble bot">{text}</div>
-        </div>
-        """, unsafe_allow_html=True)
-        conf_html = f'<span class="confidence-tag">Confidence: {confidence}%</span>' if confidence is not None else ""
-        st.markdown(f"""
-        <div class="meta-row">{timestamp} {conf_html}</div>
-        """, unsafe_allow_html=True)
-    else:
-        st.markdown(f"""
-        <div class="chat-row user">
-            <div class="bubble user">{text}</div>
-            <div class="avatar user">🧑‍🎓</div>
-        </div>
-        """, unsafe_allow_html=True)
-        st.markdown(f"""
-        <div class="meta-row user">{timestamp}</div>
-        """, unsafe_allow_html=True)
+# ---------------- HELPERS ----------------
+
+LOGO_SVG = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/>'
+            '<path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>')
 
 
 def now_str():
     return datetime.datetime.now().strftime("%I:%M %p")
 
 
-def handle_user_message(text: str):
-    st.session_state.messages.append({"role": "user", "content": text, "time": now_str()})
+def render_bubble(msg: dict):
+    text = html.escape(msg["content"])
+    ts = msg.get("time", "")
+    if msg["role"] == "assistant":
+        st.markdown(f"""
+        <div class="chat-row bot">
+            <div class="avatar bot">🤖</div>
+            <div class="bubble bot">{text}</div>
+        </div>""", unsafe_allow_html=True)
+        if msg.get("oos"):
+            tag = '<span class="oos-tag">Out of scope</span>'
+        elif msg.get("confidence") is not None:
+            tag = f'<span class="confidence-tag">Confidence: {msg["confidence"]}%</span>'
+        else:
+            tag = ""
+        st.markdown(f'<div class="meta-row">{ts} {tag}</div>', unsafe_allow_html=True)
+    else:
+        mic = '<span class="voice-tag">🎤</span>' if msg.get("voice") else ""
+        st.markdown(f"""
+        <div class="chat-row user">
+            <div class="bubble user">{text}</div>
+            <div class="avatar user">👤</div>
+        </div>""", unsafe_allow_html=True)
+        st.markdown(f'<div class="meta-row user">{mic} {ts}</div>', unsafe_allow_html=True)
 
-    reply, confidence = get_response(text)
 
-    # Typing delay scales gently with reply length for a more natural feel
-    delay = min(1.8, 0.5 + len(reply) / 220)
-    st.session_state.pending_reply = {"text": reply, "confidence": confidence, "delay": delay}
+def handle_user_message(text: str, voice: bool = False):
+    st.session_state.messages.append(
+        {"role": "user", "content": text, "time": now_str(), "voice": voice})
+    reply, confidence, oos = get_response(text)
+    delay = min(1.6, 0.5 + len(reply) / 240)
+    st.session_state.pending_reply = {"text": reply, "confidence": confidence, "oos": oos, "delay": delay}
 
+
+def reset_chat():
+    st.session_state.messages = [{"role": "assistant", "content": GREETING, "time": now_str()}]
+    st.session_state.pending_reply = None
+    st.session_state.feedback_given = {}
+    st.session_state.chat_id += 1
+    st.session_state.audio_n += 1
+    st.session_state.pop("tts_audio", None)
+
+
+# ---------------- STATE ----------------
+
+ss = st.session_state
+ss.setdefault("messages", [{"role": "assistant", "content": GREETING, "time": now_str()}])
+ss.setdefault("pending_reply", None)
+ss.setdefault("feedback_given", {})
+ss.setdefault("chat_id", 0)
+ss.setdefault("pills_n", 0)
+ss.setdefault("audio_n", 0)
+ss.setdefault("last_audio_hash", None)
 
 # ---------------- UI ----------------
 
-header_col, reset_col = st.columns([5, 1])
-with header_col:
-    st.markdown("""
+head_col, reset_col = st.columns([8, 1])
+with head_col:
+    st.markdown(f"""
     <div class="necn-header">
-        <div class="necn-title">🎓 NECN FAQ's Chatbot</div>
-        <div class="necn-subtitle">Ask me about admissions, courses, fees, hostel, library, exams, placements, and more.</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-if "messages" not in st.session_state:
-    st.session_state.messages = [
-        {"role": "assistant", "content": "Hi! I'm the NECN FAQ's Chatbot. How can I help you today?", "time": now_str()}
-    ]
-if "pending_reply" not in st.session_state:
-    st.session_state.pending_reply = None
-if "feedback_given" not in st.session_state:
-    st.session_state.feedback_given = {}
-
+        <div class="logo">{LOGO_SVG}</div>
+        <div>
+            <div class="necn-title">NECN FAQ Assistant</div>
+            <div class="necn-subtitle">Admissions, Fees &amp; Campus Help</div>
+        </div>
+    </div>""", unsafe_allow_html=True)
 with reset_col:
-    st.markdown('<div class="reset-btn">', unsafe_allow_html=True)
-    if st.button("🔄 New Chat"):
-        st.session_state.messages = [
-            {"role": "assistant", "content": "Hi! I'm the NECN FAQ's Chatbot. How can I help you today?", "time": now_str()}
-        ]
-        st.session_state.pending_reply = None
-        st.session_state.feedback_given = {}
+    if st.button("↻", key="reset", help="Start a new chat"):
+        reset_chat()
         st.rerun()
-    st.markdown('</div>', unsafe_allow_html=True)
 
-# Quick question chips
-st.markdown("<div style='margin: 0.4rem 0 0.6rem 0;'></div>", unsafe_allow_html=True)
-chip_cols = st.columns(len(QUICK_QUESTIONS))
-for i, q in enumerate(QUICK_QUESTIONS):
-    with chip_cols[i]:
-        if st.button(q, key=f"chip_{i}"):
-            handle_user_message(q)
-            st.rerun()
+# Quick questions
+choice = st.pills("Quick questions", QUICK_QUESTIONS, selection_mode="single",
+                  key=f"pills_{ss.pills_n}", label_visibility="collapsed")
+if choice:
+    handle_user_message(choice)
+    ss.pills_n += 1
+    st.rerun()
 
+# Voice assistant panel
+voice_available = (STT_OK or TTS_OK) and hasattr(st, "audio_input")
+if voice_available:
+    with st.expander("🎤 Voice assistant — speak your question"):
+        speak_replies = st.toggle("🔊 Read answers aloud", value=True, disabled=not TTS_OK, key="speak_replies")
+        if STT_OK:
+            audio = st.audio_input("Tap the mic, ask your question, then tap stop",
+                                   key=f"audio_{ss.audio_n}")
+            if audio is not None:
+                digest = hashlib.md5(audio.getvalue()).hexdigest()
+                if digest != ss.last_audio_hash:
+                    ss.last_audio_hash = digest
+                    with st.spinner("Listening…"):
+                        heard, err = transcribe(audio)
+                    if heard:
+                        handle_user_message(heard, voice=True)
+                        ss.audio_n += 1  # clears the recorder for the next question
+                        st.rerun()
+                    else:
+                        st.warning(err)
+        st.caption("Voice works best in English. Your browser will ask for microphone permission.")
+else:
+    speak_replies = False
+
+# Chat history
 chat_container = st.container()
 with chat_container:
-    for idx, msg in enumerate(st.session_state.messages):
-        render_bubble(msg["role"], msg["content"], msg.get("time", ""), msg.get("confidence"))
+    for idx, msg in enumerate(ss.messages):
+        render_bubble(msg)
 
         if msg["role"] == "assistant" and idx > 0:
-            fb_key = f"fb_{idx}"
-            if fb_key not in st.session_state.feedback_given:
-                fcol1, fcol2, _ = st.columns([1, 1, 6])
-                with fcol1:
-                    if st.button("👍", key=f"up_{idx}"):
-                        st.session_state.feedback_given[fb_key] = "up"
-                        log_row(FEEDBACK_LOG,
-                                [datetime.datetime.now().isoformat(), msg["content"], "up"],
-                                ["timestamp", "response", "feedback"])
-                        st.rerun()
-                with fcol2:
-                    if st.button("👎", key=f"down_{idx}"):
-                        st.session_state.feedback_given[fb_key] = "down"
-                        log_row(FEEDBACK_LOG,
-                                [datetime.datetime.now().isoformat(), msg["content"], "down"],
-                                ["timestamp", "response", "feedback"])
-                        st.rerun()
-            else:
-                fb_icon = "👍 Thanks for the feedback!" if st.session_state.feedback_given[fb_key] == "up" else "👎 Noted, thanks!"
-                st.markdown(f"<div class='meta-row'>{fb_icon}</div>", unsafe_allow_html=True)
+            fb_key = f"fb_{ss.chat_id}_{idx}"
+            rating = st.feedback("thumbs", key=f"fbw_{ss.chat_id}_{idx}")
+            if rating is not None and fb_key not in ss.feedback_given:
+                ss.feedback_given[fb_key] = "up" if rating == 1 else "down"
+                log_row(FEEDBACK_LOG,
+                        [datetime.datetime.now().isoformat(), msg["content"], ss.feedback_given[fb_key]],
+                        ["timestamp", "response", "feedback"])
 
-    # If there's a pending reply, show typing animation then reveal it
-    if st.session_state.pending_reply is not None:
-        typing_placeholder = st.empty()
-        typing_placeholder.markdown("""
+    # Reveal pending reply after the typing animation
+    if ss.pending_reply is not None:
+        typing = st.empty()
+        typing.markdown("""
         <div class="chat-row bot">
             <div class="avatar bot">🤖</div>
             <div class="bubble bot"><span class="typing-dots"><span></span><span></span><span></span></span></div>
-        </div>
-        """, unsafe_allow_html=True)
-        time.sleep(st.session_state.pending_reply["delay"])
-        typing_placeholder.empty()
+        </div>""", unsafe_allow_html=True)
 
-        pending = st.session_state.pending_reply
-        st.session_state.messages.append({
-            "role": "assistant",
-            "content": pending["text"],
-            "time": now_str(),
-            "confidence": pending["confidence"],
+        pending = ss.pending_reply
+        if ss.get("speak_replies", True) and voice_available:
+            audio_bytes = speak(pending["text"])
+            if audio_bytes:
+                ss.tts_audio = audio_bytes
+        time.sleep(pending["delay"])
+        typing.empty()
+
+        ss.messages.append({
+            "role": "assistant", "content": pending["text"], "time": now_str(),
+            "confidence": pending["confidence"], "oos": pending["oos"],
         })
-        st.session_state.pending_reply = None
+        ss.pending_reply = None
         st.rerun()
 
-# Auto-scroll to the latest message
-st.markdown("""
-<div id="scroll-anchor"></div>
-<script>
-    var anchor = window.parent.document.getElementById("scroll-anchor");
-    if (anchor) { anchor.scrollIntoView({behavior: "smooth", block: "end"}); }
-</script>
-""", unsafe_allow_html=True)
+# Play the spoken answer once (autoplay), right after it was generated
+tts_audio = ss.pop("tts_audio", None)
+if tts_audio:
+    st.audio(tts_audio, format="audio/mp3", autoplay=True)
 
 user_input = st.chat_input("Type your question here...")
-
 if user_input:
     handle_user_message(user_input)
     st.rerun()
-
-
