@@ -222,6 +222,8 @@ div[data-testid="stButton"] button {
     font-family: 'Manrope', sans-serif !important;
     font-size: 0.82rem !important;
     padding: 0.35rem 0.9rem !important;
+    min-width: 3rem;
+    white-space: nowrap;
     transition: transform 0.15s ease;
 }
 div[data-testid="stButton"] button:hover {
@@ -329,7 +331,7 @@ with chat_container:
         if msg["role"] == "assistant" and idx > 0:
             fb_key = f"fb_{idx}"
             if fb_key not in st.session_state.feedback_given:
-                fcol1, fcol2, _ = st.columns([0.6, 0.6, 8])
+                fcol1, fcol2, _ = st.columns([1, 1, 6])
                 with fcol1:
                     if st.button("👍", key=f"up_{idx}"):
                         st.session_state.feedback_given[fb_key] = "up"
