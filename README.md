@@ -18,7 +18,7 @@ a typing animation.
 - "🔄 New Chat" button to reset the conversation
 - Basic usage analytics logged to `analytics_log.csv` (question, predicted intent, confidence)
 - Mobile-responsive styling
-- 21 intents covering admissions, courses, fees, scholarships, hostel, library, exams,
+- 22 intents covering admissions, courses, fees, scholarships, hostel, library, exams,
   backlog/supplementary exams, placements, faculty, timings, transport, Wi-Fi/labs, canteen,
   sports/NCC/NSS, anti-ragging, transfer certificates, contact info, and bot identity
 

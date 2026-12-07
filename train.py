@@ -1,6 +1,6 @@
 """
 train.py
-Trains a TF-IDF + Naive Bayes intent classifier for the College FAQ chatbot
+Trains a TF-IDF + Linear SVM (LinearSVC) intent classifier for the College FAQ chatbot
 and saves the trained model + vectorizer + response mapping to disk.
 """
 
@@ -8,7 +8,7 @@ import json
 import joblib
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score
 from sklearn.metrics import accuracy_score, classification_report
 
 
@@ -48,6 +48,10 @@ def train_model():
     acc = accuracy_score(y_test, y_pred)
     print(f"Validation accuracy on held-out patterns: {acc * 100:.2f}%")
     print("\nClassification report:\n", classification_report(y_test, y_pred, zero_division=0))
+
+    # 5-fold cross-validation: a more stable estimate than a single split
+    cv = cross_val_score(LinearSVC(), X, labels, cv=StratifiedKFold(5, shuffle=True, random_state=42))
+    print(f"5-fold CV accuracy: {cv.mean() * 100:.2f}% (+/- {cv.std() * 100:.2f})")
 
     # Retrain on ALL data for the final deployed model (more data = better bot)
     final_model = LinearSVC()

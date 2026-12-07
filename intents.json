@@ -2,203 +2,783 @@
   "intents": [
     {
       "tag": "greeting",
-      "patterns": ["hi", "hello", "hey", "good morning", "good afternoon", "is anyone there", "hey there", "hi there", "greetings", "yo", "hiya", "namaste", "hello bot", "hi bot"],
-      "responses": ["Hello! Welcome to the NECN FAQ's Chatbot. How can I help you today?", "Hi there! Ask me anything about admissions, courses, fees, or campus life."]
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "is anyone there",
+        "hey there",
+        "hi there",
+        "greetings",
+        "yo",
+        "hiya",
+        "namaste",
+        "hello bot",
+        "hi bot",
+        "hello sir",
+        "hello madam",
+        "hey buddy",
+        "hi friends",
+        "hii",
+        "helloo",
+        "heyy there",
+        "hello everyone",
+        "hi can you help me",
+        "good night",
+        "hello i have a question",
+        "hey assistant",
+        "sup"
+      ],
+      "responses": [
+        "Hello! Welcome to the NECN FAQ's Chatbot. How can I help you today?",
+        "Hi there! Ask me anything about admissions, courses, fees, or campus life."
+      ]
     },
     {
       "tag": "goodbye",
-      "patterns": ["bye", "goodbye", "see you later", "talk to you later", "exit", "quit", "close chat", "ok bye", "thanks bye", "catch you later"],
-      "responses": ["Goodbye! Feel free to come back if you have more questions.", "See you later! Best of luck with your college journey."]
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "talk to you later",
+        "exit",
+        "quit",
+        "close chat",
+        "ok bye",
+        "thanks bye",
+        "catch you later",
+        "see you",
+        "bye for now",
+        "i have to go",
+        "i am done for today",
+        "okay bye bye",
+        "take care bye",
+        "talk later",
+        "good night bye",
+        "leaving now",
+        "end chat",
+        "stop chat",
+        "that's all for now",
+        "i'll be back later",
+        "ok that is all",
+        "log off"
+      ],
+      "responses": [
+        "Goodbye! Feel free to come back if you have more questions.",
+        "See you later! Best of luck with your college journey."
+      ]
     },
     {
       "tag": "thanks",
-      "patterns": ["thanks", "thank you", "that helped", "thanks a lot", "appreciate it", "thank you so much", "thanks buddy", "great help thanks", "ok thank you"],
-      "responses": ["You're welcome! Let me know if you need anything else.", "Happy to help!"]
+      "patterns": [
+        "thanks",
+        "thank you",
+        "that helped",
+        "thanks a lot",
+        "appreciate it",
+        "thank you so much",
+        "thanks buddy",
+        "great help thanks",
+        "ok thank you",
+        "thanks for your help",
+        "thank you very much",
+        "thanks a ton",
+        "that was helpful",
+        "this is useful",
+        "very helpful thank you",
+        "okay thanks",
+        "nice thank you",
+        "great thanks",
+        "perfect thanks",
+        "thanks that answers my question",
+        "got it thank you",
+        "thank you for the information",
+        "much appreciated",
+        "awesome thanks"
+      ],
+      "responses": [
+        "You're welcome! Let me know if you need anything else.",
+        "Happy to help!"
+      ]
     },
     {
       "tag": "admissions",
       "patterns": [
-        "how can i apply for admission", "what is the admission process", "how do i get admitted",
-        "tell me about admissions", "admission procedure", "how to apply to this college",
-        "what documents are needed for admission", "when does admission start",
-        "is there an entrance exam for admission", "admission eligibility criteria",
-        "how can i apply for admissions", "how do i apply", "apply for admission",
-        "admission requirements", "how to get admission", "how to take admissions",
-        "steps to join this college", "what is needed to enroll", "last date for admission",
-        "admission form details", "can i get direct admission"
+        "how can i apply for admission",
+        "what is the admission process",
+        "how do i get admitted",
+        "tell me about admissions",
+        "admission procedure",
+        "how to apply to this college",
+        "what documents are needed for admission",
+        "when does admission start",
+        "is there an entrance exam for admission",
+        "admission eligibility criteria",
+        "how can i apply for admissions",
+        "how do i apply",
+        "apply for admission",
+        "admission requirements",
+        "how to get admission",
+        "how to take admissions",
+        "steps to join this college",
+        "what is needed to enroll",
+        "last date for admission",
+        "admission form details",
+        "can i get direct admission",
+        "how do i join this college",
+        "how to take admission in college",
+        "what is the procedure to join",
+        "admission process for new students",
+        "how can i get a seat",
+        "which entrance exam is required",
+        "documents required for joining",
+        "admission dates and deadlines",
+        "who is eligible for admission",
+        "minimum marks needed for admission",
+        "can i apply online for admission",
+        "how to register for admission",
+        "is management quota available",
+        "counselling process for admission",
+        "what are the steps to get admitted",
+        "admission open for this year",
+        "how to enroll in the college",
+        "application form for admission"
       ],
-      "responses": ["Admissions are based on entrance exam scores and academic merit. You can apply online through the college website admissions portal, and you'll need your marksheets, ID proof, and passport photos."]
+      "responses": [
+        "Admissions are based on entrance exam scores and academic merit. You can apply online through the college website admissions portal, and you'll need your marksheets, ID proof, and passport photos."
+      ]
     },
     {
       "tag": "courses_offered",
       "patterns": [
-        "what courses do you offer", "list of courses available", "which programs are offered",
-        "what degrees can i study here", "do you offer mca", "what branches are available",
-        "tell me the courses in this college", "which departments do you have",
-        "is btech available", "what specializations are offered", "what subjects are taught here",
-        "which streams are available", "do you have mba", "is data science offered as a course",
-        "what programs can i choose", "undergraduate courses list", "postgraduate courses list"
+        "what courses do you offer",
+        "list of courses available",
+        "which programs are offered",
+        "what degrees can i study here",
+        "do you offer mca",
+        "what branches are available",
+        "tell me the courses in this college",
+        "which departments do you have",
+        "is btech available",
+        "what specializations are offered",
+        "what subjects are taught here",
+        "which streams are available",
+        "do you have mba",
+        "is data science offered as a course",
+        "what programs can i choose",
+        "undergraduate courses list",
+        "postgraduate courses list",
+        "which courses does the college have",
+        "what btech branches are there",
+        "does the college offer mtech",
+        "do you have pg courses",
+        "which courses are available for graduates",
+        "is there cse and ece",
+        "do you offer ai and ml",
+        "is there any diploma course",
+        "what is the list of programs",
+        "tell me about the courses available",
+        "which degree programs are offered here",
+        "what can i study in this college",
+        "is bca or bsc available",
+        "is there a data science branch",
+        "what postgraduate programs do you have",
+        "courses after degree",
+        "what are the specializations in btech",
+        "do you have mca course"
       ],
-      "responses": ["We offer undergraduate and postgraduate programs including B.Tech (CSE, ECE, EEE, Mech, Civil), MCA, MBA, and various specializations in Data Science and AI."]
+      "responses": [
+        "We offer undergraduate and postgraduate programs including B.Tech (CSE, ECE, EEE, Mech, Civil), MCA, MBA, and various specializations in Data Science and AI."
+      ]
     },
     {
       "tag": "fees",
       "patterns": [
-        "what is the fee structure", "how much is the tuition fee", "college fees details",
-        "what is the semester fee", "is there a hostel fee separately", "fee payment process",
-        "how much does mca cost", "annual fee for btech", "are there any scholarships to reduce fees",
-        "fee due date", "how much do i need to pay", "total course fee", "installment fee payment option",
-        "late fee penalty details", "fee refund policy"
+        "what is the fee structure",
+        "how much is the tuition fee",
+        "college fees details",
+        "what is the semester fee",
+        "is there a hostel fee separately",
+        "fee payment process",
+        "how much does mca cost",
+        "annual fee for btech",
+        "fee due date",
+        "how much do i need to pay",
+        "total course fee",
+        "installment fee payment option",
+        "late fee penalty details",
+        "fee refund policy",
+        "what is the fee for btech",
+        "how much is the yearly fee",
+        "fees per year",
+        "what is the total fee amount",
+        "how to pay college fee online",
+        "can i pay fees in installments",
+        "what is the last date to pay fees",
+        "is the fee refundable",
+        "tuition fees for mca",
+        "how much should i pay for admission",
+        "fee structure for pg courses",
+        "what are the charges per semester",
+        "is there any extra fee",
+        "what is the penalty for late payment of fee",
+        "do i have to pay fee every semester",
+        "cost of the course",
+        "fee details for new students",
+        "what is the fee for management quota"
       ],
-      "responses": ["Fee structure varies by course. Please check the official fee circular on the college website, or contact the accounts office for the latest fee details and payment deadlines."]
+      "responses": [
+        "Fee structure varies by course. Please check the official fee circular on the college website, or contact the accounts office for the latest fee details and payment deadlines."
+      ]
     },
     {
       "tag": "scholarships",
       "patterns": [
-        "are scholarships available", "how to apply for scholarship", "merit scholarship details",
-        "is there financial aid", "scholarship eligibility", "government scholarship for students",
-        "do you offer fee waivers", "how can i get a scholarship", "sc st scholarship details",
-        "minority scholarship available", "scholarship application deadline"
+        "are scholarships available",
+        "how to apply for scholarship",
+        "merit scholarship details",
+        "is there financial aid",
+        "scholarship eligibility",
+        "government scholarship for students",
+        "do you offer fee waivers",
+        "how can i get a scholarship",
+        "sc st scholarship details",
+        "minority scholarship available",
+        "scholarship application deadline",
+        "is there any scholarship for poor students",
+        "fee reimbursement details",
+        "how to apply for fee reimbursement",
+        "scholarship for sc and st students",
+        "scholarship for minority students",
+        "who can get a scholarship",
+        "merit based scholarship",
+        "what scholarships does the college provide",
+        "are there any financial assistance programs",
+        "scholarship application process",
+        "scholarship last date",
+        "jnanabhumi scholarship",
+        "can i get free education through scholarship",
+        "state government scholarship details",
+        "documents required for scholarship",
+        "do toppers get fee concession",
+        "is there aid for economically weak students",
+        "are there any scholarships to reduce fees"
       ],
-      "responses": ["Yes, merit-based and government scholarships are available. Eligible students can apply through the state scholarship portal or the college scholarship cell."]
+      "responses": [
+        "Yes, merit-based and government scholarships are available. Eligible students can apply through the state scholarship portal or the college scholarship cell."
+      ]
     },
     {
       "tag": "hostel",
       "patterns": [
-        "is hostel facility available", "tell me about hostel", "hostel fees",
-        "how do i apply for hostel", "hostel rules", "is there separate hostel for girls",
-        "what facilities are in the hostel", "hostel room sharing details", "hostel food quality",
-        "is ac available in hostel", "hostel curfew timing", "hostel warden contact",
-        "how many students per hostel room"
+        "is hostel facility available",
+        "tell me about hostel",
+        "hostel fees",
+        "how do i apply for hostel",
+        "hostel rules",
+        "is there separate hostel for girls",
+        "what facilities are in the hostel",
+        "hostel room sharing details",
+        "hostel food quality",
+        "is ac available in hostel",
+        "hostel curfew timing",
+        "hostel warden contact",
+        "how many students per hostel room",
+        "do you have hostel facility",
+        "how can i get a hostel room",
+        "hostel admission process",
+        "what is the monthly hostel fee",
+        "hostel for boys",
+        "hostel for girls",
+        "how is the food in hostel",
+        "what are the hostel timings",
+        "can day scholars stay in hostel",
+        "hostel mess details",
+        "is wifi available in hostel",
+        "how many students share a room in hostel",
+        "are there rooms with ac",
+        "hostel warden contact number",
+        "what are the rules in the hostel",
+        "can i stay on campus",
+        "hostel accommodation details",
+        "what is the hostel in time"
       ],
-      "responses": ["Yes, separate hostels are available for boys and girls with mess facilities, Wi-Fi, and 24/7 security. You can apply for hostel accommodation through the admissions office."]
+      "responses": [
+        "Yes, separate hostels are available for boys and girls with mess facilities, Wi-Fi, and 24/7 security. You can apply for hostel accommodation through the admissions office."
+      ]
     },
     {
       "tag": "library",
       "patterns": [
-        "what are library timings", "tell me about the library", "how many books does the library have",
-        "can i borrow books from library", "is there a digital library", "library rules",
-        "does the library have journals", "how many books can i issue", "library fine for late return",
-        "does library have research papers", "reading room availability"
+        "what are library timings",
+        "tell me about the library",
+        "how many books does the library have",
+        "can i borrow books from library",
+        "is there a digital library",
+        "library rules",
+        "does the library have journals",
+        "how many books can i issue",
+        "library fine for late return",
+        "does library have research papers",
+        "reading room availability",
+        "is there a library in the college",
+        "what time does the library open",
+        "can i borrow books",
+        "how many books can i take at a time",
+        "how long can i keep a library book",
+        "are e books available in library",
+        "does library have a digital section",
+        "library membership details",
+        "how to join the library",
+        "library working hours",
+        "how much is the fine for late books",
+        "do you have reference books",
+        "is there a reading hall",
+        "can i access journals online",
+        "does the library have previous question papers",
+        "library card process",
+        "is there nptel or online resource in library",
+        "what happens if i lose a library book"
       ],
-      "responses": ["The library is open from 9 AM to 6 PM on weekdays and has a large collection of books, journals, and access to a digital library with e-books and research papers."]
+      "responses": [
+        "The library is open from 9 AM to 6 PM on weekdays and has a large collection of books, journals, and access to a digital library with e-books and research papers."
+      ]
     },
     {
       "tag": "exam_schedule",
       "patterns": [
-        "when are the exams", "exam schedule details", "when is the semester exam",
-        "tell me the exam timetable", "when do internal exams start",
-        "how many internal exams are there", "exam pattern details", "when will results be declared",
-        "exam hall ticket download", "minimum attendance to write exam", "revaluation process"
+        "when are the exams",
+        "exam schedule details",
+        "when is the semester exam",
+        "tell me the exam timetable",
+        "when do internal exams start",
+        "how many internal exams are there",
+        "exam pattern details",
+        "when will results be declared",
+        "exam hall ticket download",
+        "minimum attendance to write exam",
+        "revaluation process",
+        "when do exams begin",
+        "semester exam dates",
+        "when are the mid exams",
+        "internal exam schedule",
+        "exam timetable release date",
+        "when will results be announced",
+        "where can i download hall tickets",
+        "how many mid exams are conducted in a semester",
+        "what is the exam pattern",
+        "how many marks are internals",
+        "attendance required to appear for exams",
+        "condonation of shortage of attendance",
+        "how to apply for revaluation",
+        "when are the lab exams",
+        "when are the final exams",
+        "what is the passing marks",
+        "how do i check my results",
+        "are there any exams next month"
       ],
-      "responses": ["Exam schedules are published on the college website and notice board before each semester. Please check with your department for the exact internal and semester exam dates."]
+      "responses": [
+        "Exam schedules are published on the college website and notice board before each semester. Please check with your department for the exact internal and semester exam dates."
+      ]
     },
     {
       "tag": "exam_backlog",
       "patterns": [
-        "what if i fail a subject", "backlog exam details", "how to clear backlog",
-        "supplementary exam schedule", "re exam process", "what happens if i fail semester exam",
-        "how many attempts for backlog", "revaluation for failed subject", "arrear exam fee"
+        "what if i fail a subject",
+        "backlog exam details",
+        "how to clear backlog",
+        "supplementary exam schedule",
+        "re exam process",
+        "what happens if i fail semester exam",
+        "how many attempts for backlog",
+        "revaluation for failed subject",
+        "arrear exam fee",
+        "i failed a subject what should i do",
+        "how to clear failed subjects",
+        "when are supply exams conducted",
+        "supply exam fee",
+        "how to apply for supplementary exams",
+        "how many chances for backlog exams",
+        "what is the last date to pay supply fee",
+        "can i write backlog papers with regular exams",
+        "what is the time limit to clear backlogs",
+        "do backlogs affect placements",
+        "rules for failed students",
+        "how to write arrear exams",
+        "can i get promoted with backlogs",
+        "backlog exam application process",
+        "what if i fail in two subjects",
+        "improvement exam details",
+        "when is the next supplementary exam",
+        "how many backlogs are allowed"
       ],
-      "responses": ["If you fail a subject, you can appear for the supplementary/backlog exam conducted after the regular semester exams. Check the exam cell notice board for the schedule and re-exam fee details."]
+      "responses": [
+        "If you fail a subject, you can appear for the supplementary/backlog exam conducted after the regular semester exams. Check the exam cell notice board for the schedule and re-exam fee details."
+      ]
     },
     {
       "tag": "placements",
       "patterns": [
-        "tell me about placements", "which companies visit for placements", "placement statistics",
-        "what is the placement percentage", "average package offered", "highest package in college",
-        "is there a placement cell", "how to prepare for placements", "campus recruitment details",
-        "which companies come for hiring", "mock interview training available",
-        "internship opportunities through college", "placement eligibility criteria"
+        "tell me about placements",
+        "which companies visit for placements",
+        "placement statistics",
+        "what is the placement percentage",
+        "average package offered",
+        "highest package in college",
+        "is there a placement cell",
+        "how to prepare for placements",
+        "campus recruitment details",
+        "which companies come for hiring",
+        "mock interview training available",
+        "internship opportunities through college",
+        "placement eligibility criteria",
+        "what companies visit the campus",
+        "how many students got placed last year",
+        "placement percentage of the college",
+        "what is the highest package offered",
+        "what is the average salary",
+        "is there training for placements",
+        "does the college provide placement support",
+        "which recruiters come to the college",
+        "when do placement drives start",
+        "how many offers did students get",
+        "does the college have a training and placement cell",
+        "are there mock interviews",
+        "what is the eligibility to attend placements",
+        "do you give job guarantee",
+        "are internships offered by the college",
+        "what is the placement record",
+        "do mnc companies come for hiring",
+        "how do i register for campus drive"
       ],
-      "responses": ["The college has an active placement cell with companies like TCS, Infosys, Wipro, and others visiting for campus recruitment. Placement training and mock interviews are conducted regularly."]
+      "responses": [
+        "The college has an active placement cell with companies like TCS, Infosys, Wipro, and others visiting for campus recruitment. Placement training and mock interviews are conducted regularly."
+      ]
     },
     {
       "tag": "faculty",
       "patterns": [
-        "who are the faculty members", "tell me about the teaching staff", "how experienced are the professors",
-        "faculty qualifications", "who teaches data science", "contact details of faculty",
-        "hod contact information", "faculty student ratio"
+        "who are the faculty members",
+        "tell me about the teaching staff",
+        "how experienced are the professors",
+        "faculty qualifications",
+        "who teaches data science",
+        "contact details of faculty",
+        "hod contact information",
+        "faculty student ratio",
+        "who are the teachers",
+        "how good are the lecturers",
+        "are professors experienced",
+        "tell me about teaching staff qualifications",
+        "do you have phd faculty",
+        "who is the hod of cse",
+        "who is the head of the department",
+        "how many faculty members are there",
+        "what is the student teacher ratio",
+        "who will teach us",
+        "how can i contact a professor",
+        "list of faculty",
+        "are the lecturers well qualified",
+        "faculty experience details",
+        "which professor teaches machine learning",
+        "is the staff supportive"
       ],
-      "responses": ["Our faculty members are highly qualified with experience in academia and industry. You can find department-wise faculty details on the college website."]
+      "responses": [
+        "Our faculty members are highly qualified with experience in academia and industry. You can find department-wise faculty details on the college website."
+      ]
     },
     {
       "tag": "timings",
       "patterns": [
-        "what are college timings", "what time does college start", "college working hours",
-        "when do classes begin", "what time does college close", "college schedule",
-        "is saturday a working day", "college holiday list"
+        "what are college timings",
+        "what time does college start",
+        "college working hours",
+        "when do classes begin",
+        "what time does college close",
+        "college schedule",
+        "is saturday a working day",
+        "college holiday list",
+        "what time do classes begin",
+        "what are the college hours",
+        "when does college start in the morning",
+        "at what time does college end",
+        "are classes held on saturday",
+        "is sunday a working day",
+        "how many hours are classes held",
+        "what is the lunch break time",
+        "college opening time",
+        "what is the working schedule of college",
+        "when are the holidays",
+        "vacation dates",
+        "what is the daily timetable",
+        "does college run on all days",
+        "what are the working days",
+        "what is the closing time of college",
+        "how long is each class"
       ],
-      "responses": ["College hours are generally from 9:30 AM to 4:30 PM, Monday to Saturday. Timings may vary slightly by department."]
+      "responses": [
+        "College hours are generally from 9:30 AM to 4:30 PM, Monday to Saturday. Timings may vary slightly by department."
+      ]
     },
     {
       "tag": "transport",
       "patterns": [
-        "is bus facility available", "college transport details", "does the college provide transport",
-        "bus routes available", "how much is the bus fee", "bus pass application process",
-        "which areas does the college bus cover"
+        "is bus facility available",
+        "college transport details",
+        "does the college provide transport",
+        "bus routes available",
+        "how much is the bus fee",
+        "bus pass application process",
+        "which areas does the college bus cover",
+        "does college have buses",
+        "what is the bus fee",
+        "bus timings",
+        "how to get a bus pass",
+        "which routes do the buses cover",
+        "does the bus come to my area",
+        "bus facility from nellore",
+        "is transport provided for day scholars",
+        "how do i travel to college",
+        "how much does the bus cost per year",
+        "are there pickup points",
+        "transport facility details",
+        "how to register for college bus",
+        "bus route list",
+        "can i use the college bus",
+        "what are the bus stops",
+        "is there a bus from my town",
+        "college bus timings"
       ],
-      "responses": ["Yes, the college provides bus transport covering multiple routes across the city. Contact the transport office for route details and fees."]
+      "responses": [
+        "Yes, the college provides bus transport covering multiple routes across the city. Contact the transport office for route details and fees."
+      ]
     },
     {
       "tag": "wifi_labs",
       "patterns": [
-        "is wifi available in college", "tell me about computer labs", "does the college have wifi",
-        "lab facilities available", "internet facility in campus", "wifi password for students",
-        "lab timings for students"
+        "is wifi available in college",
+        "tell me about computer labs",
+        "does the college have wifi",
+        "lab facilities available",
+        "internet facility in campus",
+        "wifi password for students",
+        "lab timings for students",
+        "is there wifi on campus",
+        "does the college provide free wifi",
+        "how do i connect to wifi",
+        "what are the lab facilities",
+        "are computers available for students",
+        "tell me about the computer lab",
+        "is internet available in the campus",
+        "how many computers are in the lab",
+        "can i use the lab after class hours",
+        "what software is available in labs",
+        "are there high speed internet facilities",
+        "do labs have latest systems",
+        "is there a research lab",
+        "how do i get the wifi password",
+        "are labs air conditioned",
+        "what labs are there in the college",
+        "lab access for students",
+        "wifi speed in campus"
       ],
-      "responses": ["Yes, the campus has Wi-Fi connectivity along with well-equipped computer labs with the latest software and hardware for practical learning."]
+      "responses": [
+        "Yes, the campus has Wi-Fi connectivity along with well-equipped computer labs with the latest software and hardware for practical learning."
+      ]
     },
     {
       "tag": "canteen",
       "patterns": [
-        "is there a canteen in college", "canteen food details", "canteen timings",
-        "what food is available in canteen", "canteen menu", "is canteen food affordable",
-        "where can i eat on campus"
+        "is there a canteen in college",
+        "canteen food details",
+        "canteen timings",
+        "what food is available in canteen",
+        "canteen menu",
+        "is canteen food affordable",
+        "where can i eat on campus",
+        "what is available in the canteen",
+        "canteen menu items",
+        "food available in college",
+        "where can i have lunch",
+        "what are canteen timings",
+        "are canteen prices reasonable",
+        "is there a cafeteria",
+        "do they serve breakfast",
+        "food court on campus",
+        "can i get snacks in college",
+        "is there a tea and coffee stall",
+        "where to eat inside the campus",
+        "does the canteen serve veg and non veg",
+        "is there a mess for day scholars",
+        "canteen food quality",
+        "is there a juice shop",
+        "what is the lunch cost"
       ],
-      "responses": ["Yes, the college canteen serves breakfast, lunch, and snacks at affordable prices, and is open throughout college working hours."]
+      "responses": [
+        "Yes, the college canteen serves breakfast, lunch, and snacks at affordable prices, and is open throughout college working hours."
+      ]
     },
     {
       "tag": "sports_ncc",
       "patterns": [
-        "does college have sports facilities", "is ncc available", "nss activities in college",
-        "sports ground details", "indoor games available", "cricket ground in college",
-        "how to join ncc", "extracurricular activities available", "annual sports day details"
+        "does college have sports facilities",
+        "is ncc available",
+        "nss activities in college",
+        "sports ground details",
+        "indoor games available",
+        "cricket ground in college",
+        "how to join ncc",
+        "extracurricular activities available",
+        "annual sports day details",
+        "are there any sports activities",
+        "what sports are available",
+        "is there a gym",
+        "how to join the ncc",
+        "nss camp details",
+        "what clubs are there in college",
+        "are there cultural activities",
+        "does the college conduct a sports meet",
+        "is there a volleyball court",
+        "can i participate in cultural fests",
+        "what extra curricular activities are there",
+        "are there student clubs",
+        "is there a cricket team",
+        "indoor game facilities",
+        "is there a basketball court",
+        "how do i join the sports team",
+        "does the college have annual day"
       ],
-      "responses": ["Yes, the college has sports grounds, indoor games facilities, and offers NCC and NSS programs for students interested in extracurricular and community activities."]
+      "responses": [
+        "Yes, the college has sports grounds, indoor games facilities, and offers NCC and NSS programs for students interested in extracurricular and community activities."
+      ]
     },
     {
       "tag": "anti_ragging",
       "patterns": [
-        "is ragging allowed in college", "anti ragging policy", "who to contact for ragging complaint",
-        "ragging complaint process", "is there an anti ragging cell", "what to do if i face ragging"
+        "is ragging allowed in college",
+        "anti ragging policy",
+        "who to contact for ragging complaint",
+        "ragging complaint process",
+        "is there an anti ragging cell",
+        "what to do if i face ragging",
+        "is ragging there",
+        "what is the ragging policy",
+        "who do i contact if someone ragged me",
+        "ragging complaint helpline",
+        "is there a punishment for ragging",
+        "i am facing ragging",
+        "someone is ragging me",
+        "what action is taken against ragging",
+        "is the college safe for freshers",
+        "anti ragging committee members",
+        "can i complain about ragging anonymously",
+        "ragging is banned in college",
+        "are seniors allowed to rag",
+        "is there a ragging squad",
+        "what are the rules about ragging",
+        "how do i report bullying"
       ],
-      "responses": ["The college has a zero-tolerance anti-ragging policy with a dedicated anti-ragging cell. Any incident can be reported directly to the cell or the college administration for immediate action."]
+      "responses": [
+        "The college has a zero-tolerance anti-ragging policy with a dedicated anti-ragging cell. Any incident can be reported directly to the cell or the college administration for immediate action."
+      ]
     },
     {
       "tag": "transfer_certificate",
       "patterns": [
-        "how to get transfer certificate", "tc application process", "bonafide certificate request",
-        "how to apply for tc", "documents needed for transfer certificate", "migration certificate process"
+        "how to get transfer certificate",
+        "tc application process",
+        "bonafide certificate request",
+        "how to apply for tc",
+        "documents needed for transfer certificate",
+        "migration certificate process",
+        "how do i get a transfer certificate",
+        "what documents are required for tc",
+        "how many days does tc take",
+        "can i get tc after completing the course",
+        "how to get a bonafide certificate",
+        "need a study certificate",
+        "i want a bonafide certificate",
+        "how do i get a migration certificate",
+        "what is the fee for tc",
+        "where to apply for transfer certificate",
+        "certificate for bank loan",
+        "how to get conduct certificate",
+        "how can i get my original certificates back",
+        "tc request form",
+        "how do i get a course completion certificate",
+        "process to get tc and migration",
+        "bonafide for passport"
       ],
-      "responses": ["Transfer Certificates and Bonafide Certificates can be requested through the college administrative office by submitting a written application along with your ID proof."]
+      "responses": [
+        "Transfer Certificates and Bonafide Certificates can be requested through the college administrative office by submitting a written application along with your ID proof."
+      ]
     },
     {
       "tag": "contact",
       "patterns": [
-        "how can i contact the college", "what is the college phone number", "college address",
-        "how to reach the college office", "college email id", "where is the college located",
-        "college official website"
+        "how can i contact the college",
+        "what is the college phone number",
+        "college address",
+        "how to reach the college office",
+        "college email id",
+        "where is the college located",
+        "college official website",
+        "what is the college contact number",
+        "how to call the college",
+        "what is the college mail id",
+        "where is the college situated",
+        "what is the address of the college",
+        "what is the college website",
+        "how can i reach the administration",
+        "college office phone number",
+        "how do i reach the college from railway station",
+        "can i get the college location",
+        "what is the pincode of the college",
+        "contact details of the principal",
+        "how to email the college",
+        "where is necn",
+        "college landmark and map location",
+        "college helpline number",
+        "how do i get to the college",
+        "principal office contact"
       ],
-      "responses": ["You can contact the college office through the phone number and email listed on the official website, or visit the campus during working hours."]
+      "responses": [
+        "You can contact the college office through the phone number and email listed on the official website, or visit the campus during working hours."
+      ]
     },
     {
       "tag": "bot_identity",
       "patterns": [
-        "who are you", "what can you do", "are you a bot", "what is your name",
-        "how do you work", "what is this chatbot", "who made you", "what is necn"
+        "who are you",
+        "what can you do",
+        "are you a bot",
+        "what is your name",
+        "how do you work",
+        "what is this chatbot",
+        "who made you",
+        "what is necn",
+        "who built you",
+        "are you a real person",
+        "can you tell me about yourself",
+        "what are you",
+        "introduce yourself",
+        "who developed this chatbot",
+        "what can i ask you",
+        "what is this bot for",
+        "are you an ai",
+        "how does this chatbot work",
+        "what are your features",
+        "who is your creator",
+        "what is the purpose of this chatbot",
+        "how can you help me",
+        "what questions can you answer",
+        "tell me about necn chatbot"
       ],
-      "responses": ["I'm the NECN FAQ's Chatbot, built using Python and Machine Learning to answer common questions about admissions, courses, fees, hostel, and campus facilities at Narayana Engineering College, Nellore."]
+      "responses": [
+        "I'm the NECN FAQ's Chatbot, built using Python and Machine Learning to answer common questions about admissions, courses, fees, hostel, and campus facilities at Narayana Engineering College, Nellore."
+      ]
     }
   ]
 }
