@@ -1,143 +1,140 @@
-# 🎓 NECN FAQ's Chatbot (ML-based)
+# 🎓 NECN FAQ Chatbot (ML-based)
+
 **🚀 Live demo: [necn-faq-chatbot.streamlit.app](https://necn-faq-chatbot.streamlit.app/)**
 
-An intent-classification chatbot built with **Python, scikit-learn, and Streamlit**.
-It uses **TF-IDF vectorization** and a **Linear SVM classifier** to understand student
-questions about admissions, courses, fees, hostel, library, exams, placements, and more —
-then responds with the right answer, in a clean navy-and-mint chat UI with
-a typing animation and a **voice assistant** (speak your question, hear the answer).
+An intent-classification chatbot that answers student questions about admissions, courses, fees, scholarships, hostel, library, exams, placements, transport, contact details and more. Instead of simple keyword matching, it uses **TF-IDF vectorization** and a **Linear SVM classifier** (scikit-learn) to predict the intent behind a question and return the right answer through a **Streamlit** chat interface.
+
+If the model is not confident about a match, the bot asks the user to rephrase instead of giving a wrong answer.
+
+---
+
+## 📸 Screenshots
+
+### Chat interface
+Ask a question or tap a quick-question chip. Each reply shows a confidence score and 👍 / 👎 feedback buttons.
+
+![Chat interface](assets/chat-placement.png)
+
+### Voice assistant
+Speak your question and have the answer read aloud.
+
+![Voice assistant](assets/chat-home-voice.png)
+
+### Confidence score
+Every answer shows how confident the model is, so students know how much to trust it.
+
+![Confidence score](assets/chat-confidence.png)
+
+### Admin dashboard
+Shows how students use the chatbot: questions per day, most asked topics, average confidence, out-of-scope rate and satisfaction.
+
+![Admin dashboard](assets/admin-dashboard.png)
+
+### Questions the bot couldn't answer
+Unanswered questions are collected so they can be added as new training examples to `intents.json`, then the model is retrained with `python train.py`.
+
+![Unanswered questions](assets/unanswered-questions.png)
+
+### Feedback and recent questions
+Disliked answers, the confidence spread and a log of recent questions help find where the bot needs improvement.
+
+![Feedback and recent questions](assets/feedback-and-recent.png)
+
+---
 
 ## ✨ Features
 
-- Clean light theme (navy + mint) with rounded chat bubbles, Plus Jakarta Sans font
-- 🎤 Voice assistant: ask by speaking (speech-to-text) and hear replies read aloud (text-to-speech)
-- Bot messages on the left, your messages on the right, each with distinct avatars
-- Animated "typing..." indicator before each reply (delay scales with answer length)
-- Quick-question pills for one-click common queries
-- Confidence score on each bot reply, and an "Out of scope" tag for unrelated questions
-- 👍 / 👎 feedback icons on every bot response, logged to `feedback_log.csv`
-- Message timestamps
-- "↻" New Chat button to reset the conversation
-- Basic usage analytics logged to `analytics_log.csv` (question, predicted intent, confidence)
-- Mobile-responsive styling
-- Admin dashboard with usage analytics and a "questions to add" helper
-- 22 intents covering admissions, courses, fees, scholarships, hostel, library, exams,
-  backlog/supplementary exams, placements, faculty, timings, transport, Wi-Fi/labs, canteen,
-  sports/NCC/NSS, anti-ragging, transfer certificates, contact info, and bot identity
+- **Intent classification** with TF-IDF + Linear SVM across 20+ campus topics (admissions, courses, fees, scholarships, hostel, library, exams, placements, faculty, timings, transport, Wi-Fi/labs, canteen, sports/NCC/NSS, anti-ragging, transfer certificates, contact info and more)
+- **Confidence score** shown under each bot reply
+- **Low-confidence fallback:** asks the user to rephrase instead of guessing wrong
+- **Voice assistant:** speech input and spoken replies
+- **Quick-question chips** for one-click common queries
+- **Typing animation** before each reply
+- **👍 / 👎 feedback** on every answer, logged for review
+- **Usage analytics** (question, predicted intent, confidence) logged for improving the model
+- **Admin dashboard** (sign-in required) with usage stats, most asked topics, disliked answers and unanswered questions
+- **"New Chat" button**, message timestamps and a **mobile-responsive** layout
 
-## 📊 Admin dashboard
-
-A password-protected analytics page lives at **/Admin** (for example `https://necn-faq-chatbot.streamlit.app/Admin`). It is not linked from the student chat page.
-
-- Totals: questions asked, average confidence, out-of-scope rate, and 👍/👎 satisfaction
-- Charts: questions per day, most asked topics, confidence spread
-- **Questions the bot couldn't answer**, with a helper that turns them into new training patterns for `intents.json`
-- Answers students disliked, recent questions, and CSV downloads
-
-**Set it up:** in Streamlit Cloud open *App settings → Secrets* and add `ADMIN_PASSWORD = "your-strong-password"`. Locally, put the same line in `.streamlit/secrets.toml` (this file is git-ignored — never commit it). Until a password is set, the page stays locked.
-
-> On Streamlit Community Cloud the log files are temporary and reset when the app restarts or redeploys, so download the CSVs from the dashboard if you want to keep the history.
+---
 
 ## 🧠 How it works
 
 1. `intents.json` stores example questions (patterns) grouped by topic (intent), each with a response.
-2. `train.py` converts all patterns into TF-IDF vectors and trains a Linear SVM classifier to
-   predict the intent of any new question.
-3. `app.py` is a Streamlit chat interface — it takes the user's message, predicts the closest
-   intent, and returns the matching response. If the model isn't confident about the match,
-   it asks the user to rephrase instead of guessing wrong.
+2. `train.py` converts all patterns into TF-IDF vectors and trains a Linear SVM classifier to predict the intent of a new question.
+3. `app.py` is the Streamlit chat interface. It takes the user's message, predicts the closest intent, and returns the matching response. If the model isn't confident, it asks the user to rephrase.
+4. Feedback and analytics are logged, and the admin dashboard turns them into insights, including a list of unanswered questions that can be added to `intents.json` as new training examples.
+
+---
 
 ## 📁 Project structure
 
 ```
-college-faq-chatbot/
-├── intents.json        # Training data (questions + answers per topic)
+necn-faq-chatbot/
+├── app.py               # Streamlit chatbot interface
 ├── train.py             # Trains the TF-IDF + SVM model
-├── app.py                # Streamlit chatbot interface
-├── pages/Admin.py        # Password-protected admin dashboard
+├── intents.json         # Training data (questions + answers per topic)
 ├── requirements.txt     # Python dependencies
-├── model.pkl             # Trained classifier (generated by train.py)
-├── vectorizer.pkl        # Trained TF-IDF vectorizer (generated by train.py)
-├── responses.pkl         # Intent -> response mapping (generated by train.py)
-├── feedback_log.csv      # 👍/👎 feedback from users (generated when app runs)
-├── analytics_log.csv     # Question/intent/confidence log (generated when app runs)
+├── model.pkl            # Trained classifier (generated by train.py)
+├── vectorizer.pkl       # Trained TF-IDF vectorizer (generated by train.py)
+├── responses.pkl        # Intent -> response mapping (generated by train.py)
+├── assets/              # README screenshots
 └── README.md
 ```
 
-## ▶️ How to run it locally
+Feedback and analytics logs (CSV files) are generated when the app runs.
 
-**1. Install dependencies** (open a terminal in the project folder):
-```bash
+---
+
+## ▶️ Run it locally
+
+**1. Clone and install dependencies**
+
+```
+git clone https://github.com/Tejaswinitata/necn-faq-chatbot.git
+cd necn-faq-chatbot
 pip install -r requirements.txt
 ```
 
-**2. Train the model** (only needed once, or after editing `intents.json`):
-```bash
+**2. Train the model** (only needed once, or after editing `intents.json`)
+
+```
 python train.py
 ```
-This creates `model.pkl`, `vectorizer.pkl`, and `responses.pkl`.
 
-**3. Run the chatbot:**
-```bash
+This creates `model.pkl`, `vectorizer.pkl` and `responses.pkl`.
+
+**3. Run the chatbot**
+
+```
 streamlit run app.py
 ```
-This opens the chatbot in your browser at `http://localhost:8501`.
 
-## ✏️ Customizing / adding more questions
+Open the link shown in your terminal (usually `http://localhost:8501`).
 
-Open `intents.json` and add more `patterns` (example phrasings) under any topic, or add a
-whole new topic block with a `tag`, a list of `patterns`, and a list of `responses`. Then
-re-run `python train.py` to retrain. More patterns per topic = better accuracy.
+---
 
-## 🌐 Deploying it live (recommended for your resume)
+## ✏️ Adding more questions
 
-A live link (e.g. `necn-faq-bot.streamlit.app`) is much more impressive to recruiters than
-"clone and run locally" — they can try it themselves in one click. Streamlit Community Cloud
-is free:
+Open `intents.json` and add more `patterns` (example phrasings) under any topic, or add a new topic block with a `tag`, a list of `patterns` and a list of `responses`. Then re-run `python train.py` to retrain. More patterns per topic means better accuracy.
 
-1. Push this project to GitHub first (see steps below)
-2. Go to **share.streamlit.io** and sign in with your GitHub account
-3. Click **"New app"**, select your `college-faq-chatbot` repository, branch `main`, and set
-   the main file path to `app.py`
-4. Click **Deploy** — it will automatically install `requirements.txt` and run `train.py`
-   is NOT run automatically, so either commit your `model.pkl`, `vectorizer.pkl`, and
-   `responses.pkl` files to GitHub (remove the `*.pkl` exclusion from `.gitignore` first),
-   or add a one-line startup command in a `Procfile`/`packages.txt` that runs `train.py`
-   before `app.py` — committing the `.pkl` files is simpler for a project this size
-5. Once deployed, copy the live URL and add it to your resume and LinkedIn project post
-
-## 🚀 Pushing this project to GitHub
-
-Run these commands inside the `college-faq-chatbot` folder:
-
-```bash
-git init
-git add .
-git commit -m "College FAQ chatbot using TF-IDF and SVM (scikit-learn) + Streamlit"
-git branch -M main
-git remote add origin https://github.com/<your-username>/college-faq-chatbot.git
-git push -u origin main
-```
-
-> Replace `<your-username>` with your GitHub username, and create an empty repository
-> named `college-faq-chatbot` on GitHub first (no README/license, so it stays empty
-> before your first push).
+---
 
 ## 🛠️ Tech stack
 
 - **Python 3**
-- **scikit-learn** — TF-IDF vectorizer + Linear SVM classifier
-- **Streamlit** — web-based chat UI
-- **joblib** — saving/loading the trained model
-- **SpeechRecognition** — speech-to-text for voice questions
-- **gTTS** — text-to-speech for spoken answers
+- **scikit-learn:** TF-IDF vectorizer + Linear SVM classifier
+- **Streamlit:** web-based chat UI and admin dashboard
+- **joblib:** saving and loading the trained model
 
-## 📌 Notes for your submission/demo
+---
 
-- This project demonstrates applied Machine Learning (text classification) rather than
-  simple keyword matching — good to highlight in a resume or interview.
-- You can mention: *"Built an intent-classification chatbot using TF-IDF and Linear SVM
-  (scikit-learn), deployed with Streamlit."*
-- If a question isn't recognized confidently, the bot asks the user to rephrase instead
-  of giving a wrong answer — this shows you handled the "low confidence" edge case, which
-  interviewers like to hear about.
+## ⚠️ Limitations
+
+- The answers come from the topics and responses written in `intents.json`, so the bot only knows what it has been trained on. Questions outside those topics are handled by the low-confidence fallback.
+- Always confirm important details (dates, fees, schedules) with the college office or website.
+
+---
+
+## 👩‍💻 Author
+
+Built by Tejaswini Tata ([@Tejaswinitata](https://github.com/Tejaswinitata)).
