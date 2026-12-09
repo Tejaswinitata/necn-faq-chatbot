@@ -1,4 +1,5 @@
 # 🎓 NECN FAQ's Chatbot (ML-based)
+**🚀 Live demo: [necn-faq-chatbot.streamlit.app](https://necn-faq-chatbot.streamlit.app/)**
 
 An intent-classification chatbot built with **Python, scikit-learn, and Streamlit**.
 It uses **TF-IDF vectorization** and a **Linear SVM classifier** to understand student
